@@ -2,6 +2,7 @@
 window.TRIPS = window.TRIPS || [];
 window.TRIPS.push({
   id: "indonesie",
+  hero: "Pulau_Padar_1.jpg",
   rank: 3,
   name: "Indonésie",
   title: "Gili, volcan Rinjani & Komodo",
@@ -60,7 +61,7 @@ window.TRIPS.push({
   ],
   days: [
     {
-      n: 1, title: "Bali → Gili Trawangan", base: "Gili Trawangan",
+      n: 1, image: "Beach - Gili Trawangan (16950555226).jpg", title: "Bali → Gili Trawangan", base: "Gili Trawangan",
       summary: "Bateau rapide vers les Gili, première baignade et coucher de soleil sur les balançoires face au volcan Agung.",
       stops: [
         { name: "Port de Padang Bai", lat: -8.5307, lng: 115.5085 },
@@ -94,7 +95,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 2, title: "Tortues et statues sous-marines", base: "Gili Trawangan",
+      n: 2, image: "Curious Turtle A Curtle (225008535).jpeg", title: "Tortues et statues sous-marines", base: "Gili Trawangan",
       summary: "Tour en bateau des trois îles en snorkel : tortues, coraux et le cercle de statues de Gili Meno.",
       stops: [
         { name: "Statues sous-marines (Gili Meno)", lat: -8.35, lng: 116.057 },
@@ -119,7 +120,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 3, title: "Freediving puis cap sur le volcan", base: "Sembalun (Lombok)",
+      n: 3, image: "Tiu Kelep.jpg", title: "Freediving puis cap sur le volcan", base: "Sembalun (Lombok)",
       summary: "Initiation au freediving le matin, traversée vers Lombok, cascades de Senaru et nuit au pied du Rinjani.",
       stops: [
         { name: "Gili Trawangan", lat: -8.351, lng: 116.038 },
@@ -154,7 +155,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 4, title: "Rinjani – jusqu’au bord du cratère", base: "Crête du cratère de Sembalun (2 639 m, tente)",
+      n: 4, image: "Segara Anak from the Sembalun crater rim of Mount Rinjani at dawn.jpg", title: "Rinjani – jusqu’au bord du cratère", base: "Crête du cratère de Sembalun (2 639 m, tente)",
       summary: "Savane, puis montée raide jusqu’au bord du cratère : vue sur le lac Segara Anak et le volcan Barujari.",
       stops: [
         { name: "Sembalun (départ)", lat: -8.365, lng: 116.528 },
@@ -187,7 +188,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 5, title: "Sommet à 3 726 m au lever du soleil", base: "Sembalun",
+      n: 5, image: "KAGAGAHAN_RIJANI.jpg", title: "Sommet à 3 726 m au lever du soleil", base: "Sembalun",
       summary: "Départ à 2 h du matin pour le sommet, lever du soleil sur Bali, Lombok et Sumbawa, puis descente.",
       stops: [
         { name: "Sommet du Rinjani", lat: -8.4116, lng: 116.4573 },
@@ -217,7 +218,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 6, title: "Vol vers Flores", base: "Labuan Bajo",
+      n: 6, image: "Labuan_Bajo,_a_port_in_West_Flores,_Nusa_Tenggara,_Indonesia;_January_2020.jpg", title: "Vol vers Flores", base: "Labuan Bajo",
       summary: "Transfert vers l’aéroport de Lombok, vol direct pour Labuan Bajo et coucher de soleil sur la baie.",
       stops: [
         { name: "Aéroport de Lombok (LOP)", lat: -8.7573, lng: 116.2767 },
@@ -249,7 +250,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 7, title: "Parc de Komodo – jour 1", base: "Nuit sur le bateau",
+      n: 7, image: "Typical boats with couches that take tourists to different islands (17118151282).jpg", title: "Parc de Komodo – jour 1", base: "Nuit sur le bateau",
       summary: "Navigation entre les îles, randonnées vers des points de vue et envol des roussettes au coucher du soleil.",
       stops: [
         { name: "Île de Kelor", lat: -8.514, lng: 119.845 },
@@ -281,7 +282,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 8, title: "Padar, dragons et raies manta", base: "Labuan Bajo",
+      n: 8, image: "202306_Varanus_komodoensis.jpg", title: "Padar, dragons et raies manta", base: "Labuan Bajo",
       summary: "Le panorama le plus célèbre d’Indonésie au lever du soleil, la plage rose, les dragons et les raies manta.",
       stops: [
         { name: "Île de Padar", lat: -8.655, lng: 119.577 },
@@ -309,7 +310,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 9, title: "Grotte turquoise et repos", base: "Labuan Bajo",
+      n: 9, image: "Sunset in Labuan Bajo (17093720296).jpg", title: "Grotte turquoise et repos", base: "Labuan Bajo",
       summary: "Baignade dans la grotte de Rangko et son eau de mer turquoise, puis journée tranquille.",
       stops: [
         { name: "Grotte de Rangko", lat: -8.41, lng: 119.965 },
@@ -332,7 +333,7 @@ window.TRIPS.push({
       tips: []
     },
     {
-      n: 10, title: "Retour par Bali", base: "Vol retour",
+      n: 10, image: "Pink Beach, Padar Island, Komodo National Park, Indonesia, 20250822 1108 2680.jpg", title: "Retour par Bali", base: "Vol retour",
       summary: "Vol Labuan Bajo → Bali, puis vol international.",
       stops: [
         { name: "Aéroport Komodo (LBJ)", lat: -8.4866, lng: 119.889 },

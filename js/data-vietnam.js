@@ -2,6 +2,7 @@
 window.TRIPS = window.TRIPS || [];
 window.TRIPS.push({
   id: "vietnam",
+  hero: "Ma_Pi_Leng_Pass_winding_road_Ha_Giang_Vietnam.jpg",
   rank: 2,
   name: "Nord Vietnam",
   title: "Ha Giang, Ninh Binh & baie de Lan Ha",
@@ -60,7 +61,7 @@ window.TRIPS.push({
   ],
   days: [
     {
-      n: 1, title: "Plongée dans Hanoï", base: "Hanoï (vieux quartier)",
+      n: 1, image: "Hanoi Train Street (51955804948).jpg", title: "Plongée dans Hanoï", base: "Hanoï (vieux quartier)",
       summary: "Arrivée dans le chaos joyeux du vieux quartier : café à l’œuf, Train Street, street food et bia hơi au coin de la rue.",
       stops: [
         { name: "Lac Hoan Kiem", lat: 21.0287, lng: 105.8524 },
@@ -96,7 +97,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 2, title: "Cap au nord", base: "Ha Giang (ville)",
+      n: 2, image: "Thitrantamson.jpg", title: "Cap au nord", base: "Ha Giang (ville)",
       summary: "Route vers l’extrême nord en bus limousine, briefing avec ton pilote et première nuit au pied de la boucle.",
       stops: [
         { name: "Hanoï", lat: 21.034, lng: 105.85 },
@@ -126,7 +127,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 3, title: "Boucle de Ha Giang – jour 1", base: "Yen Minh / Du Gia (homestay)",
+      n: 3, image: "Autumn comes on TerraceField-YenMinh HaGiang Vietnam.jpg", title: "Boucle de Ha Giang – jour 1", base: "Yen Minh / Du Gia (homestay)",
       summary: "Premiers cols, la Porte du Ciel de Quan Ba et ses collines jumelles, forêt de pins de Yen Minh.",
       stops: [
         { name: "Col de Bac Sum", lat: 22.9, lng: 104.98 },
@@ -158,7 +159,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 4, title: "Boucle de Ha Giang – jour 2", base: "Dong Van (homestay)",
+      n: 4, image: "Lung Cu flag tower of Ha Giang in 2014 04.jpg", title: "Boucle de Ha Giang – jour 2", base: "Dong Van (homestay)",
       summary: "Le palais du roi hmong, la tour du drapeau de Lung Cu à la frontière chinoise et le plateau karstique de Dong Van.",
       stops: [
         { name: "Palais de la famille Vuong", lat: 23.2, lng: 105.27 },
@@ -189,7 +190,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 5, title: "Col de Ma Pi Leng & bus de nuit", base: "Bus de nuit vers Ninh Binh",
+      n: 5, image: "Sông_Nho_Quế_2022_-_NKS.jpg", title: "Col de Ma Pi Leng & bus de nuit", base: "Bus de nuit vers Ninh Binh",
       summary: "La route en corniche la plus spectaculaire du Vietnam, le canyon de la Nho Que en bateau, puis bus-couchette vers le sud.",
       stops: [
         { name: "Col de Ma Pi Leng", lat: 23.225, lng: 105.411 },
@@ -221,7 +222,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 6, title: "Ninh Binh, la baie d’Halong terrestre", base: "Tam Coc",
+      n: 6, image: "Tam_Coc_from_Summit_-_August_2023.jpg", title: "Ninh Binh, la baie d’Halong terrestre", base: "Tam Coc",
       summary: "Barque ramée au pied entre les pitons de Tam Coc, vélo dans les rizières et coucher de soleil depuis le dragon de Hang Mua.",
       stops: [
         { name: "Embarcadère de Tam Coc", lat: 20.216, lng: 105.933 },
@@ -258,7 +259,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 7, title: "Grottes de Trang An → île de Cat Ba", base: "Cat Ba",
+      n: 7, image: "Trang An - 04.jpg", title: "Grottes de Trang An → île de Cat Ba", base: "Cat Ba",
       summary: "Barque sous les grottes inondées de Trang An (UNESCO), puis bus + ferry jusqu’à l’île de Cat Ba.",
       stops: [
         { name: "Trang An", lat: 20.253, lng: 105.896 },
@@ -290,7 +291,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 8, title: "Baie de Lan Ha en kayak", base: "Cat Ba",
+      n: 8, image: "Lan Ha bay jonques.jpg", title: "Baie de Lan Ha en kayak", base: "Cat Ba",
       summary: "Journée en bateau dans la partie la plus sauvage de la baie d’Halong : kayak, baignade, villages flottants.",
       stops: [
         { name: "Baie de Lan Ha", lat: 20.768, lng: 107.105 },
@@ -317,7 +318,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 9, title: "Jungle de Cat Ba → Hanoï", base: "Hanoï",
+      n: 9, image: "Cat_Ba_town.JPG", title: "Jungle de Cat Ba → Hanoï", base: "Hanoï",
       summary: "Randonnée matinale dans le parc national, vue panoramique depuis Cannon Fort, puis retour à Hanoï.",
       stops: [
         { name: "Parc national de Cat Ba", lat: 20.8, lng: 106.998 },
@@ -343,7 +344,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 10, title: "Derniers bols de phở", base: "Vol retour",
+      n: 10, image: "Hanoi_Temple_of_Literature_(cropped).jpg", title: "Derniers bols de phở", base: "Vol retour",
       summary: "Temple de la Littérature, cours de cuisine ou prison de Hoa Lo, puis aéroport.",
       stops: [
         { name: "Temple de la Littérature", lat: 21.0277, lng: 105.8355 },

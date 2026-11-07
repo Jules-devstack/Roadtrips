@@ -20,6 +20,51 @@
   const booking = (q) => "https://www.booking.com/searchresults.fr.html?ss=" + encodeURIComponent(q);
   const hostelworld = (q) => "https://www.google.com/search?q=" + encodeURIComponent(q + " hostelworld");
   const tripById = (id) => TRIPS.find((t) => t.id === id);
+
+  // ---------- images (Wikimedia Commons, licences libres) ----------
+  const imgUrl = (file, w) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + (w || 1200);
+  const filePage = (file) => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file.replace(/ /g, "_"));
+  const creditCache = {};
+  const credit = (file) => file ? `<span class="credit" data-file="${esc(file)}"><a href="${filePage(file)}" target="_blank" rel="noopener">Photo : Wikimedia Commons</a></span>` : "";
+  const photo = (file, w, alt, cls) => file
+    ? `<img class="${cls || ""}" src="${imgUrl(file, w)}" alt="${esc(alt || "")}" loading="lazy" decoding="async" onerror="this.classList.add('img-failed')">`
+    : "";
+
+  function stripHtml(html) {
+    const d = document.createElement("div");
+    d.innerHTML = html || "";
+    return (d.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function applyCredit(el, c) {
+    if (!c) return;
+    const parts = [c.artist, c.license].filter(Boolean).join(" · ");
+    el.innerHTML = `<a href="${filePage(el.dataset.file)}" target="_blank" rel="noopener">Photo : ${esc(parts || "voir la source")} · Wikimedia Commons</a>`;
+  }
+
+  async function loadCredits() {
+    const els = [...document.querySelectorAll(".credit[data-file]")];
+    const files = [...new Set(els.map((e) => e.dataset.file))];
+    const missing = files.filter((f) => !(f in creditCache));
+    for (let i = 0; i < missing.length; i += 40) {
+      const chunk = missing.slice(i, i + 40);
+      try {
+        const url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=extmetadata&iiextmetadatafilter=Artist|LicenseShortName&titles=" +
+          encodeURIComponent(chunk.map((f) => "File:" + f).join("|"));
+        const data = await fetch(url).then((r) => r.json());
+        const norm = {};
+        (data.query.normalized || []).forEach((n) => (norm[n.to] = n.from));
+        Object.values(data.query.pages || {}).forEach((p) => {
+          const meta = p.imageinfo && p.imageinfo[0] && p.imageinfo[0].extmetadata;
+          const original = (norm[p.title] || p.title).replace(/^File:/, "");
+          const c = meta ? { artist: stripHtml(meta.Artist && meta.Artist.value).slice(0, 60), license: meta.LicenseShortName && meta.LicenseShortName.value } : null;
+          creditCache[original] = c;
+          creditCache[p.title.replace(/^File:/, "")] = c;
+        });
+      } catch (e) { /* on garde le lien simple vers Commons */ }
+    }
+    els.forEach((el) => applyCredit(el, creditCache[el.dataset.file] || creditCache[el.dataset.file.replace(/_/g, " ")]));
+  }
   const medal = (r) => ["🥇", "🥈", "🥉"][r - 1] || "";
 
   function resolveSleep(trip, day) {
@@ -62,11 +107,17 @@
 
   function baseMap(el) {
     const map = L.map(el, { scrollWheelZoom: false, tap: true });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: "abcd",
-      maxZoom: 18
-    }).addTo(map);
+    const plan = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19
+    });
+    const relief = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
+      subdomains: "abc",
+      maxZoom: 17
+    });
+    plan.addTo(map);
+    L.control.layers({ "Plan": plan, "Relief": relief }, null, { position: "topright" }).addTo(map);
     map.on("focus", () => map.scrollWheelZoom.enable());
     map.on("blur", () => map.scrollWheelZoom.disable());
     maps.push(map);
@@ -160,13 +211,18 @@
     const best = TRIPS[0];
     app.innerHTML = `
       <section class="hero hero-home">
-        <div class="wrap">
+        <div class="wrap hero-home-grid">
+          <div>
           <p class="kicker">10 jours · mai · backpack & hostels</p>
           <h1>Trois roadtrips pour<br>en prendre plein les yeux</h1>
           <p class="lead">Des visites, des paysages à couper le souffle, des activités insolites enchaînées et des nuits en hostel. Pour chaque voyage : l’itinéraire jour par jour, où dormir, comment se déplacer et combien ça coûte.</p>
           <div class="hero-cta">
             <a class="btn" href="#/v/${best.id}" style="--c:${best.color}">Voir le n° 1 : ${esc(best.name)} ${icon.arrow}</a>
             <a class="btn btn-ghost" href="#classement">Voir le classement</a>
+          </div>
+          </div>
+          <div class="mosaic" aria-hidden="true">
+            ${TRIPS.map((t, i) => `<a href="#/v/${t.id}" tabindex="-1" class="mosaic-item m${i + 1}" style="--c:${t.color}">${photo(t.hero, 900, "")}<span>${esc(t.name)}</span></a>`).join("")}
           </div>
         </div>
       </section>
@@ -175,6 +231,7 @@
         <div class="trip-cards">
           ${TRIPS.map(
             (t) => `<a class="trip-card" href="#/v/${t.id}" style="--c:${t.color};--cs:${t.colorSoft}">
+              <div class="trip-card-img">${photo(t.hero, 800, t.name)}</div>
               <div class="trip-card-top">
                 <span class="rank-badge">${medal(t.rank)} n° ${t.rank}</span>
                 <span class="trip-card-score">${fmt(t.total)}<small>/40</small></span>
@@ -228,8 +285,10 @@
             </tbody>
           </table>
         </div>
+        <p class="credits-list">${TRIPS.map((t) => `<span>${esc(t.name)} — ${credit(t.hero)}</span>`).join("")}</p>
       </section>
     `;
+    loadCredits();
   }
 
   function renderTrip(trip) {
@@ -245,7 +304,10 @@
     trip.days.forEach((d) => d.transport.forEach((t) => legs.push(Object.assign({ day: d.n }, t))));
 
     app.innerHTML = `
-      <section class="hero hero-trip" style="--c:${trip.color};--cs:${trip.colorSoft}">
+      <section class="hero hero-trip hero-photo" style="--c:${trip.color};--cs:${trip.colorSoft}">
+        ${photo(trip.hero, 1920, "", "hero-bg")}
+        <div class="hero-shade"></div>
+        ${credit(trip.hero)}
         <div class="wrap">
           <a class="crumb" href="#/">${icon.back} Les 3 voyages</a>
           <p class="kicker">${medal(trip.rank)} n° ${trip.rank} du classement · 10 jours en mai</p>
@@ -300,8 +362,8 @@
           <ol class="days">
             ${trip.days.map((d) => {
               const s = resolveSleep(trip, d);
-              return `<li><a class="day-card" href="#/v/${trip.id}/j/${d.n}">
-                <span class="day-num">J${d.n}</span>
+              return `<li><a class="day-card has-img" href="#/v/${trip.id}/j/${d.n}">
+                <div class="day-thumb">${photo(d.image, 640, d.title)}<span class="day-num">J${d.n}</span></div>
                 <div class="day-body">
                   <h3>${esc(d.title)}</h3>
                   <p class="day-sum">${esc(d.summary)}</p>
@@ -362,6 +424,10 @@
           </div>
           <h3 class="h-links">Liens utiles</h3>
           <ul class="links">${trip.links.map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ${icon.arrow}</a></li>`).join("")}</ul>
+          <details class="credits-details">
+            <summary>Crédits photos</summary>
+            <ul>${trip.days.filter((d) => d.image).map((d) => `<li>Jour ${d.n} — ${credit(d.image)}</li>`).join("")}</ul>
+          </details>
         </section>
 
         <section class="wrap section other-trips">
@@ -380,6 +446,7 @@
       })
     );
     tripMap(document.getElementById("trip-map"), trip);
+    loadCredits();
   }
 
   function renderDay(trip, day) {
@@ -391,7 +458,10 @@
 
     app.innerHTML = `
       <div style="--c:${trip.color};--cs:${trip.colorSoft}">
-        <section class="hero hero-day">
+        <section class="hero hero-day hero-photo">
+          ${photo(day.image, 1920, "", "hero-bg")}
+          <div class="hero-shade"></div>
+          ${credit(day.image)}
           <div class="wrap">
             <a class="crumb" href="#/v/${trip.id}">${icon.back} ${esc(trip.name)} · vue d’ensemble</a>
             <div class="day-pills" role="tablist" aria-label="Jours">
@@ -449,6 +519,7 @@
       </div>
     `;
     dayMap(document.getElementById("day-map"), trip, day);
+    loadCredits();
     const active = app.querySelector(".pill.is-active");
     if (active && active.scrollIntoView) active.scrollIntoView({ inline: "center", block: "nearest" });
   }

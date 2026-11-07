@@ -2,6 +2,7 @@
 window.TRIPS = window.TRIPS || [];
 window.TRIPS.push({
   id: "perou",
+  hero: "Machu_Picchu,_2023_(012).jpg",
   rank: 1,
   name: "Pérou",
   title: "Désert, Andes & Machu Picchu",
@@ -64,7 +65,7 @@ window.TRIPS.push({
   ],
   days: [
     {
-      n: 1, title: "Lima vue du ciel", base: "Lima (Barranco / Miraflores)",
+      n: 1, image: "Lima, Peru Miraflores paragliding cityscape.jpg", title: "Lima vue du ciel", base: "Lima (Barranco / Miraflores)",
       summary: "Arrivée, premier ceviche et parapente au-dessus du Pacifique. Le soir, le quartier bohème de Barranco.",
       stops: [
         { name: "Falaises de Miraflores (parapente)", lat: -12.127, lng: -77.04 },
@@ -99,7 +100,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 2, title: "Le désert plonge dans l’océan", base: "Paracas",
+      n: 2, image: "Paracas_National_Reserve._Ica,_Peru.jpg", title: "Le désert plonge dans l’océan", base: "Paracas",
       summary: "Route vers le sud jusqu’à Paracas, puis la réserve nationale : falaises ocres, plage rouge et désert à perte de vue.",
       stops: [
         { name: "Paracas (village)", lat: -13.834, lng: -76.251 },
@@ -134,7 +135,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 3, title: "Îles Ballestas & oasis de Huacachina", base: "Huacachina",
+      n: 3, image: "Oasis_de_Huacachina,_Ica,_Perú,_2015-07-29,_DD_18.JPG", title: "Îles Ballestas & oasis de Huacachina", base: "Huacachina",
       summary: "Bateau au milieu des lions de mer le matin, puis l’oasis de Huacachina pour du buggy et du sandboard au coucher du soleil.",
       stops: [
         { name: "Îles Ballestas", lat: -13.735, lng: -76.397 },
@@ -170,7 +171,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 4, title: "Envol vers les Andes", base: "Ollantaytambo (Vallée sacrée, 2 800 m)",
+      n: 4, image: "Sacred Valley of the Incas, Peru (7195471302).jpg", title: "Envol vers les Andes", base: "Ollantaytambo (Vallée sacrée, 2 800 m)",
       summary: "Journée de transfert : retour à Lima, vol pour Cusco puis descente directe dans la Vallée sacrée pour s’acclimater en douceur.",
       stops: [
         { name: "Aéroport de Lima", lat: -12.0219, lng: -77.1143 },
@@ -202,7 +203,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 5, title: "Vallée sacrée : sel, terrasses et vide", base: "Ollantaytambo",
+      n: 5, image: "Salineras_de_Maras,_Maras,_Perú,_2015-07-30,_DD_12.JPG", title: "Vallée sacrée : sel, terrasses et vide", base: "Ollantaytambo",
       summary: "Salines de Maras, terrasses circulaires de Moray et via ferrata suspendue au-dessus de la vallée.",
       stops: [
         { name: "Salines de Maras", lat: -13.303, lng: -72.155 },
@@ -229,7 +230,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 6, title: "Forteresse inca et train dans le canyon", base: "Aguas Calientes",
+      n: 6, image: "Urubamba river - Machu Picchu and Sacred Valley Peru (4876196508).jpg", title: "Forteresse inca et train dans le canyon", base: "Aguas Calientes",
       summary: "Ruines d’Ollantaytambo le matin, puis train panoramique le long de l’Urubamba jusqu’au pied du Machu Picchu.",
       stops: [
         { name: "Site archéologique d’Ollantaytambo", lat: -13.255, lng: -72.267 },
@@ -263,7 +264,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 7, title: "Machu Picchu au lever du jour", base: "Cusco",
+      n: 7, image: "Peru - Machu Picchu 005 - pre-sunrise shot (7367093638).jpg", title: "Machu Picchu au lever du jour", base: "Cusco",
       summary: "Montée au premier bus, visite de la citadelle dans la brume du matin, puis retour vers Cusco.",
       stops: [
         { name: "Machu Picchu", lat: -13.1631, lng: -72.545 },
@@ -302,7 +303,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 8, title: "Lac Humantay, 4 200 m", base: "Cusco",
+      n: 8, image: "Humantay Lake.jpg", title: "Lac Humantay, 4 200 m", base: "Cusco",
       summary: "Randonnée jusqu’à un lac turquoise au pied du glacier du Salkantay.",
       stops: [
         { name: "Soraypampa (départ)", lat: -13.392, lng: -72.574 },
@@ -328,7 +329,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 9, title: "Rainbow Mountain & Vallée rouge", base: "Cusco",
+      n: 9, image: "Montañaarcoirisperuabanto.jpg", title: "Rainbow Mountain & Vallée rouge", base: "Cusco",
       summary: "La montagne aux bandes colorées à plus de 5 000 m, puis la Vallée rouge, souvent plus belle et moins fréquentée.",
       stops: [
         { name: "Vinicunca (Rainbow Mountain)", lat: -13.87, lng: -71.303 },
@@ -354,7 +355,7 @@ window.TRIPS.push({
       ]
     },
     {
-      n: 10, title: "Cusco et retour", base: "Vol retour",
+      n: 10, image: "Sacsayhuamán,_Cusco,_Perú,_2015-07-31,_DD_27.JPG", title: "Cusco et retour", base: "Vol retour",
       summary: "Murailles incas de Sacsayhuamán, marché de San Pedro et vol vers Lima pour la correspondance.",
       stops: [
         { name: "Sacsayhuamán", lat: -13.509, lng: -71.982 },

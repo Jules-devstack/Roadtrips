@@ -8,7 +8,8 @@ Site statique qui présente trois roadtrips backpacker de 10 jours en mai (Péro
 - `css/styles.css` : styles
 - `js/data-*.js` : contenu de chaque voyage (à modifier pour changer le texte, les hostels, les prix…)
 - `js/app.js` : affichage des pages et des cartes
-- `vendor/leaflet/` : bibliothèque de cartes Leaflet 1.9.4
+- `vendor/leaflet/` : bibliothèque de cartes Leaflet 1.9.4 (fonds de carte OpenStreetMap et OpenTopoMap, sans clé d'API)
+- Photos : fichiers Wikimedia Commons référencés par leur nom (`hero` par voyage, `image` par jour) ; l'auteur et la licence sont récupérés automatiquement
 
 ## Modifier un voyage
 
