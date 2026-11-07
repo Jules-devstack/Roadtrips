@@ -1,8 +1,21 @@
 [build]
-  publish = "."
+  command = "node tools/build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Photos Wikimedia Commons redimensionnées et converties (WebP/AVIF) par le CDN d'images de Netlify
+[images]
+  remote_images = ["https://commons\\.wikimedia\\.org/.*", "https://upload\\.wikimedia\\.org/.*"]
 
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
