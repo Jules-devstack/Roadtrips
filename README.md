@@ -1,1 +1,19 @@
-# Roadtrips
+# Roadtrips de mai
+
+Site statique qui présente trois roadtrips backpacker de 10 jours en mai (Pérou, Nord Vietnam, Indonésie) : itinéraire jour par jour, carte, hostels, transports, budget et classement.
+
+## Structure
+
+- `index.html` : page unique (navigation par ancres `#/v/<voyage>/j/<jour>`)
+- `css/styles.css` : styles
+- `js/data-*.js` : contenu de chaque voyage (à modifier pour changer le texte, les hostels, les prix…)
+- `js/app.js` : affichage des pages et des cartes
+- `vendor/leaflet/` : bibliothèque de cartes Leaflet 1.9.4
+
+## Modifier un voyage
+
+Ouvre le fichier `js/data-<voyage>.js`. Chaque jour contient : `title`, `summary`, `stops` (points de la carte avec latitude/longitude), `schedule` (programme), `activities`, `sleep` (hébergements), `transport` et `tips`.
+
+## Déploiement
+
+Hébergé sur Netlify, sans étape de build (`publish = "."`).

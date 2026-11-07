@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadtrips de mai · 3 voyages de 10 jours</title>
+  <meta name="description" content="Trois roadtrips backpacker de 10 jours en mai : Pérou, Nord Vietnam, Indonésie. Itinéraires jour par jour, hostels, transports, budget et carte.">
+  <meta property="og:title" content="Roadtrips de mai · 3 voyages de 10 jours">
+  <meta property="og:description" content="Pérou, Nord Vietnam, Indonésie : itinéraires jour par jour, hostels, transports et budget.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23c2410c'/><path d='M18 42 L28 24 L34 34 L38 28 L46 42 Z' fill='%23fff'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#/" class="brand" aria-label="Accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="currentColor"/><path d="M18 42 L28 24 L34 34 L38 28 L46 42 Z" fill="#fff"/></svg>
+        </span>
+        <span class="brand-text">Roadtrips <em>de mai</em></span>
+      </a>
+      <nav class="topnav" id="topnav" aria-label="Voyages"></nav>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="footer">
+    <p>Guide préparé en novembre 2026 pour un départ en mai 2027. Prix, horaires et règles d’accès sont <strong>indicatifs</strong> : vérifie-les avant de réserver.</p>
+    <p class="footer-small">Cartes © OpenStreetMap · CARTO. Liens de recherche Google Maps et Booking.com fournis à titre pratique.</p>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/data-perou.js"></script>
+  <script src="js/data-vietnam.js"></script>
+  <script src="js/data-indonesie.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
