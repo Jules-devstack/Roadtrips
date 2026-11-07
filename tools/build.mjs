@@ -16,7 +16,7 @@ for (const dir of ["css", "js", "vendor"]) fs.cpSync(path.join(root, dir), path.
 // Charge les données des voyages
 const ctx = { window: {} };
 vm.createContext(ctx);
-for (const f of ["data-perou.js", "data-vietnam.js", "data-indonesie.js"]) {
+for (const f of ["data-perou.js", "data-vietnam.js", "data-indonesie.js", "data-reunion.js", "data-acores.js", "data-croatie.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, "js", f), "utf8"), ctx);
 }
 const trips = ctx.window.TRIPS;
@@ -48,11 +48,10 @@ function page(urlPath, { title, description, image }) {
   fs.writeFileSync(out, html);
 }
 
-const sorted = [...trips].sort((a, b) => a.rank - b.rank);
 page("/", {
-  title: "Roadtrips de mai · 3 voyages de 10 jours",
-  description: "Pérou, Nord Vietnam, Indonésie : 3 roadtrips backpacker de 10 jours en mai, avec itinéraire jour par jour, hostels, transports, budget et carte.",
-  image: ogImage(sorted[0].hero)
+  title: `Roadtrips de mai · ${trips.length} voyages de 10 jours`,
+  description: "Pérou, Nord Vietnam, Indonésie, Réunion + Maurice, Açores, Croatie : roadtrips backpacker et sportifs de 10 jours en mai, avec itinéraire jour par jour, hostels, transports, budget et carte.",
+  image: ogImage(trips.find((t) => t.id === "perou").hero)
 });
 
 const urls = ["/"];

@@ -1,7 +1,12 @@
 (function () {
   "use strict";
 
-  const TRIPS = (window.TRIPS || []).slice().sort((a, b) => a.rank - b.rank);
+  const CRIT_KEYS = ["visites", "paysages", "insolite", "hostels", "sport"];
+  const TRIPS = (window.TRIPS || []).slice();
+  TRIPS.forEach((t) => { t.total = CRIT_KEYS.reduce((a, k) => a + (t.scores[k] || 0), 0); });
+  TRIPS.sort((a, b) => b.total - a.total || b.scores.sport - a.scores.sport);
+  TRIPS.forEach((t, i) => { t.rank = i + 1; });
+  const MAX = CRIT_KEYS.length * 10;
   const app = document.getElementById("app");
   const topnav = document.getElementById("topnav");
   let maps = [];
@@ -10,7 +15,8 @@
     { key: "visites", label: "Visites" },
     { key: "paysages", label: "Paysages" },
     { key: "insolite", label: "Activités insolites" },
-    { key: "hostels", label: "Hostels" }
+    { key: "hostels", label: "Hostels" },
+    { key: "sport", label: "Sport & aventure" }
   ];
 
   // ---------- helpers ----------
@@ -78,6 +84,7 @@
     els.forEach((el) => applyCredit(el, creditCache[el.dataset.file] || creditCache[el.dataset.file.replace(/_/g, " ")]));
   }
   const medal = (r) => ["🥇", "🥈", "🥉"][r - 1] || "";
+  const rankLabel = (r) => (r <= 3 ? medal(r) + " " : "") + "n° " + r;
 
   function resolveSleep(trip, day) {
     if (!day.sleep) return null;
@@ -200,7 +207,7 @@
     const lod = p.lodging[st.lodging];
     lines.push({ label: `${lod.label} (${p.lodging.nights} nuits)`, min: lod.min / share(lod), max: lod.max / share(lod), kind: "lodging" });
     p.fixed.forEach((f) => lines.push({ label: f.label, min: f.min / share(f), max: f.max / share(f) }));
-    p.options.forEach((o, i) => { if (st.options[i]) lines.push({ label: o.label, min: o.min, max: o.max, opt: true }); });
+    p.options.forEach((o, i) => { if (st.options[i]) lines.push({ label: o.label, min: o.min / share(o), max: o.max / share(o), opt: true }); });
     const min = lines.reduce((a, l) => a + l.min, 0);
     const max = lines.reduce((a, l) => a + l.max, 0);
     return { lines, min, max };
@@ -385,9 +392,9 @@
   }
 
   // ---------- components ----------
-  function scoreBars(trip) {
+  function scoreBars(trip, hl) {
     return `<div class="scorebars">${CRITERIA.map(
-      (c) => `<div class="scorebar"><span class="scorebar-label">${c.label}</span><span class="scorebar-track"><span class="scorebar-fill" style="width:${trip.scores[c.key] * 10}%;background:${trip.color}"></span></span><span class="scorebar-val">${fmt(trip.scores[c.key])}</span></div>`
+      (c) => `<div class="scorebar${hl === c.key ? " is-hl" : ""}"><span class="scorebar-label">${c.label}</span><span class="scorebar-track"><span class="scorebar-fill" style="width:${trip.scores[c.key] * 10}%;background:${trip.color}"></span></span><span class="scorebar-val">${fmt(trip.scores[c.key])}</span></div>`
     ).join("")}</div>`;
   }
 
@@ -424,22 +431,22 @@
   // ---------- pages ----------
   function renderHome() {
     renderNav(null);
-    document.title = "Roadtrips de mai · 3 voyages de 10 jours";
+    document.title = "Roadtrips de mai · " + TRIPS.length + " voyages de 10 jours";
     const best = TRIPS[0];
     app.innerHTML = `
       <section class="hero hero-home">
         <div class="wrap hero-home-grid">
           <div>
           <p class="kicker">10 jours · mai · backpack & hostels</p>
-          <h1>Trois roadtrips pour<br>en prendre plein les yeux</h1>
-          <p class="lead">Des visites, des paysages à couper le souffle, des activités insolites enchaînées et des nuits en hostel. Pour chaque voyage : l’itinéraire jour par jour, où dormir, comment se déplacer et combien ça coûte.</p>
+          <h1>Six roadtrips pour<br>en prendre plein les yeux</h1>
+          <p class="lead">Des visites, des paysages à couper le souffle, des activités insolites et sportives (moto, bateau, voilier, randos) et des nuits en hostel. Pour chaque voyage : l’itinéraire jour par jour, où dormir, comment se déplacer et combien ça coûte.</p>
           <div class="hero-cta">
             <a class="btn" href="/${best.id}" style="--c:${best.color}">Voir le n° 1 : ${esc(best.name)} ${icon.arrow}</a>
             <a class="btn btn-ghost" href="/#classement">Voir le classement</a>
           </div>
           </div>
           <div class="mosaic" aria-hidden="true">
-            ${TRIPS.map((t, i) => `<a href="/${t.id}" tabindex="-1" class="mosaic-item m${i + 1}" style="--c:${t.color}">${photo(t.hero, 900, "", "", "(max-width: 900px) 60vw, 30vw", i === 0)}<span>${esc(t.name)}</span></a>`).join("")}
+            ${TRIPS.map((t, i) => `<a href="/${t.id}" tabindex="-1" class="mosaic-item m${i + 1}" style="--c:${t.color}">${photo(t.hero, 600, "", "", "(max-width: 900px) 33vw, 18vw", i === 0)}<span>${esc(t.name)}</span></a>`).join("")}
           </div>
         </div>
       </section>
@@ -450,8 +457,8 @@
             (t) => `<a class="trip-card" href="/${t.id}" style="--c:${t.color};--cs:${t.colorSoft}">
               <div class="trip-card-img">${photo(t.hero, 800, t.name, "", "(max-width: 700px) 100vw, 380px")}</div>
               <div class="trip-card-top">
-                <span class="rank-badge">${medal(t.rank)} n° ${t.rank}</span>
-                <span class="trip-card-score">${fmt(t.total)}<small>/40</small></span>
+                <span class="rank-badge">${rankLabel(t.rank)}</span>
+                <span class="trip-card-score">${fmt(t.total)}<small>/${MAX}</small></span>
               </div>
               <h2>${esc(t.name)}</h2>
               <p class="trip-card-sub">${esc(t.title)}</p>
@@ -469,24 +476,14 @@
       <section class="wrap section" id="classement">
         <div class="section-head">
           <h2>Le classement</h2>
-          <p>Noté sur les quatre critères du voyage : visites, paysages, activités insolites et hostels (chacun sur 10).</p>
+          <p>Noté sur cinq critères (chacun sur 10) : visites, paysages, activités insolites, hostels, et sport & aventure (moto, bateau, voilier, randos).</p>
         </div>
-        <div class="ranking">
-          ${TRIPS.map(
-            (t) => `<div class="rank-row" style="--c:${t.color}">
-              <div class="rank-row-head">
-                <span class="rank-pos">${medal(t.rank)}</span>
-                <div>
-                  <h3><a href="/${t.id}">${esc(t.name)}</a></h3>
-                  <p>${esc(t.verdict)}</p>
-                </div>
-                <span class="rank-total">${fmt(t.total)}<small>/40</small></span>
-              </div>
-              ${scoreBars(t)}
-            </div>`
-          ).join("")}
+        <div class="seg rank-sort" role="radiogroup" aria-label="Trier le classement">
+          <button type="button" class="is-on" data-sort="total">Note globale</button>
+          ${CRITERIA.map((c) => `<button type="button" data-sort="${c.key}">${c.label}</button>`).join("")}
         </div>
-        <p class="note">L’écart est faible. Le Pérou gagne grâce au Machu Picchu. Le Vietnam est le moins cher et le plus simple à organiser. L’Indonésie a les paysages les plus spectaculaires et la meilleure météo en mai.</p>
+        <div class="ranking" id="ranking"></div>
+        <p class="note">Le Pérou reste devant grâce au Machu Picchu et à ses hostels. Le Vietnam est le moins cher, l’Indonésie a les paysages les plus fous. Si le sport est ta priorité, trie par « Sport & aventure » : La Réunion + Maurice passe en tête, devant les Açores.</p>
       </section>
 
       <section class="wrap section">
@@ -505,6 +502,27 @@
         <p class="credits-list">${TRIPS.map((t) => `<span>${esc(t.name)} — ${credit(t.hero)}</span>`).join("")}</p>
       </section>
     `;
+    const drawRanking = (key) => {
+      const list = TRIPS.slice().sort((a, b) => key === "total" ? a.rank - b.rank : (b.scores[key] - a.scores[key]) || (b.total - a.total));
+      document.getElementById("ranking").innerHTML = list.map((t, i) => `<div class="rank-row" style="--c:${t.color}">
+          <div class="rank-row-head">
+            <span class="rank-pos">${i < 3 ? medal(i + 1) : '<span class="rank-num">' + (i + 1) + "</span>"}</span>
+            <div>
+              <h3><a href="/${t.id}">${esc(t.name)}</a> <small class="rank-sub">${esc(t.title)}</small></h3>
+              <p>${esc(t.verdict)}</p>
+            </div>
+            <span class="rank-total">${key === "total" ? fmt(t.total) + "<small>/" + MAX + "</small>" : fmt(t.scores[key]) + "<small>/10</small>"}</span>
+          </div>
+          ${scoreBars(t, key)}
+        </div>`).join("");
+    };
+    drawRanking("total");
+    app.querySelector(".rank-sort").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sort]");
+      if (!b) return;
+      app.querySelectorAll(".rank-sort button").forEach((x) => x.classList.toggle("is-on", x === b));
+      drawRanking(b.dataset.sort);
+    });
     loadCredits();
   }
 
@@ -527,11 +545,11 @@
         ${credit(trip.hero)}
         <div class="wrap">
           <a class="crumb" href="/">${icon.back} Les 3 voyages</a>
-          <p class="kicker">${medal(trip.rank)} n° ${trip.rank} du classement · 10 jours en mai</p>
+          <p class="kicker">${rankLabel(trip.rank)} du classement · 10 jours en mai</p>
           <h1>${esc(trip.name)}<span>${esc(trip.title)}</span></h1>
           <p class="lead">${esc(trip.tagline)}</p>
           <div class="chips">
-            <span class="chip"><strong>${fmt(trip.total)}</strong>/40</span>
+            <span class="chip"><strong>${fmt(trip.total)}</strong>/${MAX}</span>
             <span class="chip">Budget ${budgetLabel(trip)}</span>
             <span class="chip">10 jours · 9 nuits</span>
           </div>
@@ -567,7 +585,8 @@
               </div>
             </div>
           </div>
-          <div class="callout"><strong>Mai :</strong> ${esc(trip.season)}</div>
+          <div class="callout"><strong>En mai :</strong> ${esc(trip.season.replace(/^Mai = /, ""))}</div>
+          ${trip.transition ? `<div class="card transition"><h2 class="h-card">Réunion → Maurice : ${esc(trip.transition.verdict)}</h2><ul class="checklist">${trip.transition.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
         </section>
 
         <section class="wrap section" id="carte">

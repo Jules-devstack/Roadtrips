@@ -9,7 +9,7 @@ window.TRIPS.push({
   tagline: "De l’oasis de Huacachina aux sommets à 5 000 m, en passant par la cité inca la plus célèbre du monde.",
   color: "#c2410c",
   colorSoft: "#fde7d9",
-  scores: { visites: 10, paysages: 9.5, insolite: 8.5, hostels: 10 },
+  scores: { visites: 10, paysages: 9.5, insolite: 8.5, hostels: 10, sport: 8 },
   total: 38,
   verdict: "Le plus complet : un site mythique, des paysages variés (océan, désert, Andes) et l’un des meilleurs réseaux d’hostels au monde.",
   season: "Mai = début de la saison sèche dans les Andes : ciel dégagé, végétation encore verte. Nuits froides en altitude (proche de 0 °C). Sur la côte, ciel souvent gris à Lima, soleil dans le désert.",

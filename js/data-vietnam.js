@@ -9,7 +9,7 @@ window.TRIPS.push({
   tagline: "La boucle mythique de Ha Giang à moto, les pitons karstiques de Ninh Binh et la baie de Lan Ha en kayak.",
   color: "#0f766e",
   colorSoft: "#d5f0ec",
-  scores: { visites: 9, paysages: 9, insolite: 9, hostels: 10 },
+  scores: { visites: 9, paysages: 9, insolite: 9, hostels: 10, sport: 7 },
   total: 37,
   verdict: "Le meilleur rapport aventure/prix : ambiance backpacker partout, logistique simple et budget le plus bas.",
   season: "Mai = chaud et humide (30 °C et plus en plaine), avec des orages ponctuels. C’est aussi la saison où les rizières sont en eau. Il fait plus frais sur les hauts plateaux de Ha Giang.",

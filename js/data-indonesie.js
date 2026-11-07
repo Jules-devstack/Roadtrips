@@ -9,7 +9,7 @@ window.TRIPS.push({
   tagline: "Tortues aux Gili, nuit au bord du cratère du Rinjani et deux jours en bateau parmi les dragons et les raies manta.",
   color: "#1d4ed8",
   colorSoft: "#dce6fd",
-  scores: { visites: 6, paysages: 10, insolite: 9.5, hostels: 9 },
+  scores: { visites: 6, paysages: 10, insolite: 9.5, hostels: 9, sport: 9 },
   total: 34.5,
   verdict: "Les paysages les plus spectaculaires et la meilleure météo en mai, mais peu de visites culturelles et une logistique plus lourde.",
   season: "Mai = début de la saison sèche : mer calme, ciel bleu, idéal pour Komodo et pour le Rinjani (le parc ferme pendant la saison des pluies, de janvier à mars, et rouvre début avril).",

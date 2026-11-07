@@ -108,3 +108,112 @@ window.PLANNING = {
     ]
   }
 };
+
+// ----- Nouveaux voyages -----
+Object.assign(window.PLANNING, {
+  "reunion-maurice": {
+    lodging: {
+      nights: 9,
+      dorm: { label: "Gîtes, dortoirs et guesthouses", min: 300, max: 460 },
+      private: { label: "Chambres privées", min: 520, max: 880, shared: "room" }
+    },
+    fixed: [
+      { label: "Voiture de location à la Réunion (7 jours)", min: 210, max: 320, shared: "car" },
+      { label: "Essence et parkings (Réunion)", min: 60, max: 90, shared: "car" },
+      { label: "Vol Réunion → Maurice", min: 220, max: 430 },
+      { label: "Voiture ou scooter à Maurice (3 jours)", min: 80, max: 140, shared: "car" },
+      { label: "Repas et divers (10 jours)", min: 250, max: 350 }
+    ],
+    options: [
+      { label: "Parapente à Saint-Leu", min: 110, max: 120, on: true },
+      { label: "Canyoning du Trou Blanc (Salazie)", min: 90, max: 110, on: true },
+      { label: "Canyoning du Fleur Jaune (Cilaos)", min: 85, max: 100, on: true },
+      { label: "Cours de kitesurf au Morne", min: 105, max: 175, on: true },
+      { label: "Randonnée guidée au Morne Brabant", min: 45, max: 80, on: false },
+      { label: "Catamaran île aux Bénitiers", min: 55, max: 95, on: true },
+      { label: "Tunnels de lave guidés", min: 50, max: 70, on: false },
+      { label: "Terres des sept couleurs (Chamarel)", min: 15, max: 15, on: true }
+    ],
+    bookings: [
+      { label: "Billet multi-destinations Paris → Réunion / Maurice → Paris", days: 180, note: "Compare avec un aller-retour Paris ⇄ Réunion + un aller-retour Réunion ⇄ Maurice." },
+      { label: "Vol Réunion → Maurice", days: 150, note: "Le poste le plus variable (~220–430 €)." },
+      { label: "Passeport valide pour Maurice", days: 120, note: "Obligatoire même pour 3 jours (la carte d’identité suffit pour la Réunion)." },
+      { label: "Refuge de la Caverne Dufour (Piton des Neiges)", days: 90, note: "Très demandé en mai : réserve dès l’ouverture.", url: "https://www.reunion.fr" },
+      { label: "Gîte à La Nouvelle (Mafate) en demi-pension", days: 90, url: "https://www.reunion.fr" },
+      { label: "Voiture de location (Réunion, 7 jours)", days: 75 },
+      { label: "Autres hébergements (Saint-Leu, Hell-Bourg, Cilaos, Plaine des Cafres, Saint-Pierre, Maurice)", days: 60 },
+      { label: "Canyonings (Trou Blanc et Fleur Jaune)", days: 21 },
+      { label: "Parapente à Saint-Leu", days: 7, note: "Garde une date de repli selon la météo." },
+      { label: "Vérifier l’accès au volcan (bulletin OVPF)", days: 1, url: "https://www.ipgp.fr/observation/ovpf/" }
+    ]
+  },
+  acores: {
+    lodging: {
+      nights: 9,
+      dorm: { label: "Lit en dortoir", min: 205, max: 340 },
+      private: { label: "Chambre privée", min: 420, max: 720, shared: "room" }
+    },
+    fixed: [
+      { label: "Vols inter-îles (Ponta Delgada → Pico, Horta → Ponta Delgada)", min: 120, max: 260 },
+      { label: "Ferry Pico → Faial", min: 4, max: 8 },
+      { label: "Scooter ou voiture à São Miguel (4 jours)", min: 100, max: 200, shared: "car" },
+      { label: "Scooter ou voiture à Pico et Faial (5 jours)", min: 120, max: 220, shared: "car" },
+      { label: "Taxis et navettes aéroport", min: 30, max: 50, shared: "car" },
+      { label: "Repas et divers (10 jours)", min: 220, max: 300 }
+    ],
+    options: [
+      { label: "Whale watching à São Miguel", min: 55, max: 75, on: true },
+      { label: "Kayak / paddle à Sete Cidades", min: 15, max: 30, on: true },
+      { label: "Canyoning Ribeira dos Caldeirões", min: 70, max: 90, on: true },
+      { label: "Poça da Dona Beija + cozido", min: 25, max: 35, on: true },
+      { label: "Îlot de Vila Franca (bateau)", min: 10, max: 20, on: true },
+      { label: "Ascension guidée du Pico (taxe incluse)", min: 80, max: 100, on: true },
+      { label: "Whale watching à Lajes do Pico", min: 35, max: 70, on: true },
+      { label: "Gruta das Torres + Capelinhos", min: 20, max: 20, on: true },
+      { label: "Voilier demi-journée depuis Horta", min: 60, max: 120, on: true }
+    ],
+    bookings: [
+      { label: "Vol Paris ⇄ Ponta Delgada", days: 120, note: "Vols directs Azores Airlines certains jours, sinon via Lisbonne." },
+      { label: "Vols inter-îles SATA (Ponta Delgada → Pico, Horta → Ponta Delgada)", days: 90, note: "Si possible sur le même billet que le vol international." },
+      { label: "Autorisation d’ascension du Pico (ou guide)", days: 45, url: "https://montanhapico.azores.gov.pt" },
+      { label: "Hostels (Ponta Delgada, Madalena, Horta)", days: 45 },
+      { label: "Location scooter / voiture (São Miguel et Pico)", days: 30 },
+      { label: "Canyoning Ribeira dos Caldeirões", days: 14 },
+      { label: "Voilier à Horta", days: 10 },
+      { label: "Whale watching (São Miguel et Lajes)", days: 7, note: "Garde de la souplesse selon la houle." },
+      { label: "Ferry Atlânticoline Pico → Faial", days: 2, url: "https://www.atlanticoline.pt" }
+    ]
+  },
+  croatie: {
+    lodging: {
+      nights: 9,
+      dorm: { label: "Dortoir / chambre chez l’habitant", min: 210, max: 360 },
+      private: { label: "Chambre privée", min: 460, max: 800, shared: "room" }
+    },
+    fixed: [
+      { label: "Ferries et catamarans (Split ⇄ Vis, Split ⇄ Hvar)", min: 35, max: 65 },
+      { label: "Bus (Omiš, Makarska, aéroport)", min: 35, max: 50 },
+      { label: "Scooter à Vis (2 jours) et Hvar (1 jour)", min: 80, max: 125 },
+      { label: "Repas et divers (10 jours)", min: 250, max: 330 }
+    ],
+    options: [
+      { label: "Canyoning dans la Cetina", min: 50, max: 70, on: true },
+      { label: "Tyroliennes d’Omiš", min: 60, max: 70, on: true },
+      { label: "Petit bateau sans permis à Vis (journée)", min: 70, max: 110, on: true, shared: "car" },
+      { label: "Grotte bleue de Biševo (entrée)", min: 15, max: 25, on: true },
+      { label: "Tour militaire en jeep à Vis", min: 40, max: 50, on: true },
+      { label: "Kayak de mer aux îles Pakleni", min: 45, max: 65, on: true },
+      { label: "Journée en voilier (sortie partagée)", min: 80, max: 130, on: true },
+      { label: "Parc du Biokovo + Skywalk", min: 8, max: 15, on: true }
+    ],
+    bookings: [
+      { label: "Vol Paris ⇄ Split", days: 90 },
+      { label: "Hostels à Split et Hvar", days: 45, note: "Hostel Dvor n’ouvre qu’à partir de mai." },
+      { label: "Chambres à Vis/Komiža et Makarska", days: 30 },
+      { label: "Ferries Split → Vis et Split ⇄ Hvar", days: 14, url: "https://www.jadrolinija.hr" },
+      { label: "Canyoning Cetina + tyroliennes", days: 10 },
+      { label: "Journée en voilier à Hvar", days: 5 },
+      { label: "Petit bateau sans permis à Komiža", days: 2, note: "Demande la puissance du moteur." }
+    ]
+  }
+});

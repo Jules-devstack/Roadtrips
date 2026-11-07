@@ -399,3 +399,18 @@ thead th { font-family: var(--serif); font-size: 1.05rem; background: #fbf8f2; }
   .b-when, .b-link { padding-left: 30px; }
   .book-actions .btn { width: 100%; justify-content: center; }
 }
+
+/* ---------- 6 voyages ---------- */
+.mosaic { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; }
+.mosaic-item.m1 { grid-row: auto; }
+.rank-sort { flex-wrap: wrap; margin-bottom: 16px; border-radius: 18px; }
+.rank-num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; font-size: 1rem; font-weight: 700; font-family: var(--sans); }
+.rank-sub { font-family: var(--sans); font-size: .8rem; font-weight: 600; color: var(--c); margin-left: 6px; }
+.scorebar.is-hl .scorebar-label { font-weight: 700; color: var(--ink); }
+.scorebar.is-hl .scorebar-track { height: 13px; }
+.transition { margin-top: 18px; border-left: 6px solid var(--c); }
+.compare td { min-width: 200px; }
+@media (max-width: 640px) {
+  .mosaic { height: 260px; }
+  .rank-sort button { font-size: .78rem; padding: 6px 10px; }
+}
