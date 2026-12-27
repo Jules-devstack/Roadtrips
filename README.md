@@ -1,6 +1,6 @@
 # Roadtrips de mai
 
-Site statique qui présente trois roadtrips backpacker de 10 jours en mai (Pérou, Nord Vietnam, Indonésie) : itinéraire jour par jour, carte, hostels, transports, budget et classement.
+Site statique qui présente six roadtrips backpacker en mai (10 jours, 17 pour l’Indonésie) : itinéraire jour par jour, carte, hostels, transports, budget et classement.
 
 ## Structure
 

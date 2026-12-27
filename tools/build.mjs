@@ -49,15 +49,15 @@ function page(urlPath, { title, description, image }) {
 }
 
 page("/", {
-  title: `Roadtrips de mai · ${trips.length} voyages de 10 jours`,
-  description: "Pérou, Nord Vietnam, Indonésie, Réunion + Maurice, Açores, Croatie : roadtrips backpacker et sportifs de 10 jours en mai, avec itinéraire jour par jour, hostels, transports, budget et carte.",
+  title: `Roadtrips de mai · ${trips.length} voyages de 10 à 17 jours`,
+  description: "Pérou, Nord Vietnam, Indonésie, Réunion + Maurice, Açores, Croatie : roadtrips backpacker et sportifs de 10 à 17 jours en mai, avec itinéraire jour par jour, hostels, transports, budget et carte.",
   image: ogImage(trips.find((t) => t.id === "perou").hero)
 });
 
 const urls = ["/"];
 for (const t of trips) {
   page(`/${t.id}`, {
-    title: `${t.name} · ${t.title} – 10 jours en mai`,
+    title: `${t.name} · ${t.title} – ${t.days.length} jours en mai`,
     description: t.tagline,
     image: ogImage(t.hero)
   });
