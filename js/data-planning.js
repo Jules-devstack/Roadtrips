@@ -75,22 +75,21 @@ window.PLANNING = {
     ]
   },
   indonesie: {
-    v: 2,
+    v: 3,
     lodging: {
-      nights: 11,
-      dorm: { label: "Lit en dortoir / guesthouse", min: 85, max: 175 },
-      private: { label: "Chambre privée", min: 230, max: 440, shared: "room" }
+      nights: 9,
+      dorm: { label: "Lit en dortoir / guesthouse", min: 70, max: 145 },
+      private: { label: "Chambre privée", min: 190, max: 360, shared: "room" }
     },
     fixed: [
-      { label: "Voitures à Bali (aéroport, Batur, Amed)", min: 70, max: 97, shared: "car" },
+      { label: "Voiture aéroport de Bali → Amed", min: 35, max: 45, shared: "car" },
       { label: "Bateaux Amed → Gili → Lombok", min: 25, max: 32 },
       { label: "Voitures à Lombok (Senaru, Sembalun, Kuta)", min: 76, max: 110, shared: "car" },
-      { label: "Trek du Batur avec guide", min: 20, max: 35 },
       { label: "Trek Rinjani 3 j / 2 nuits (tout compris)", min: 235, max: 260 },
       { label: "Vol Lombok → Labuan Bajo", min: 90, max: 125 },
       { label: "Vol Labuan Bajo → Bali", min: 45, max: 100 },
-      { label: "Croisière Komodo 2 j / 1 nuit", min: 150, max: 200 },
-      { label: "Frais du parc de Komodo (2 jours)", min: 0, max: 40 },
+      { label: "Croisière Komodo 3 j / 2 nuits", min: 180, max: 290 },
+      { label: "Frais du parc de Komodo (3 jours, si non inclus)", min: 0, max: 57 },
       { label: "Scooter à Amed et à Flores (2 jours, essence)", min: 12, max: 20 },
       { label: "Visa + taxe touristique de Bali", min: 35, max: 40 },
       { label: "Repas et divers (15 jours)", min: 230, max: 360 }
@@ -98,24 +97,24 @@ window.PLANNING = {
     options: [
       { label: "2 plongées sur l’épave du Liberty", min: 62, max: 75, on: true },
       { label: "Snorkel des 3 îles Gili", min: 9, max: 14, on: true },
-      { label: "Caci, Cunca Wulang et Rangko (tour)", min: 33, max: 75, on: true },
-      { label: "Sources chaudes du Batur", min: 10, max: 15, on: true },
-      { label: "2 plongées aux Gili", min: 65, max: 70, on: false },
-      { label: "Initiation au freediving", min: 45, max: 75, on: false },
+      { label: "Wae Rebo 2 j / 1 nuit (tout compris)", min: 97, max: 130, on: true },
+      { label: "Grotte de Rangko (bateau et entrée)", min: 13, max: 26, on: true },
+      { label: "Caci et cascades en tour organisé", min: 33, max: 75, on: false },
+      { label: "Plongée aux Gili", min: 33, max: 35, on: false },
       { label: "3 plongées dans le parc de Komodo", min: 155, max: 175, on: false }
     ],
     bookings: [
       { label: "Vol international Paris ⇄ Bali", days: 110, note: "Retour en soirée le 16 mai." },
       { label: "Permis de conduire international (catégorie moto)", days: 100, note: "Demande en ligne en France, délai parfois long.", url: "https://permisdeconduire.ants.gouv.fr/" },
-      { label: "Vol Lombok → Labuan Bajo (12 mai)", days: 90, note: "Wings Air est la seule compagnie en direct.", url: "https://www.airpaz.com/en/flight/code/IW-1951" },
+      { label: "Vol Lombok → Labuan Bajo (9 mai)", days: 90, note: "Wings Air est la seule compagnie en direct.", url: "https://www.airpaz.com/en/flight/code/IW-1951" },
       { label: "Vol Labuan Bajo → Bali (16 mai)", days: 90, note: "Aïd al-Adha autour de cette date : vols chargés.", url: "https://www.airasia.com/flights/from-labuan-bajo-lbj-to-bali-dps" },
-      { label: "Croisière Komodo + permis du parc", days: 75, note: "1 000 visiteurs par jour : demande la preuve du permis à ton nom.", url: "https://www.expedia.co.uk/things-to-do/labuan-bajo-2d1n-komodo-pink-beach-shared-boat-tour.a51676999.activity-details" },
-      { label: "Trek Rinjani 3 j / 2 nuits (départ le 9 mai)", days: 60, note: "Réouverture attendue le 1er avril 2027 : vérifie-la.", url: "https://www.wetravel.com/trips/trekking-rinjani-3-days-2-nights-sembalun-torean-jou-trekking-rinjani-15975103" },
+      { label: "Croisière Komodo du 10 au 12 mai + permis du parc", days: 90, note: "Départ du lundi. 1 000 visiteurs par jour : demande la preuve du permis à ton nom.", url: "https://www.komodoluxury.com/?p=118973" },
+      { label: "Trek Rinjani 3 j / 2 nuits (départ le 6 mai, férié)", days: 75, note: "Réouverture attendue le 1er avril 2027 : vérifie-la.", url: "https://www.wetravel.com/trips/trekking-rinjani-3-days-2-nights-sembalun-torean-jou-trekking-rinjani-15975103" },
       { label: "Assurance voyage (trek à 3 726 m, plongée, moto)", days: 60, note: "Vérifie les trois garanties noir sur blanc." },
-      { label: "Hostels (Ubud, Amed, Gili, Kuta Lombok, Labuan Bajo)", days: 30, note: "Week-end de l’Ascension aux Gili : réserve-les en premier." },
-      { label: "Plongée sur le Liberty (5 mai)", days: 14, url: "https://travel.padi.com/dive-trip/bali/2-dives-at-usat-liberty-wreck-tulamben-12475" },
-      { label: "Trek du Batur (4 mai)", days: 14, url: "https://www.klook.com/activity/7797-mount-batur-sunrise-trekking-bali/" },
-      { label: "Bateau Amed → Gili Trawangan (6 mai)", days: 14, note: "Un seul départ direct par jour.", url: "https://www.gilibookings.com/amed-fast-boat" },
+      { label: "Hostels (Amed, Gili, Kuta Lombok, Labuan Bajo)", days: 30 },
+      { label: "Plongée sur le Liberty (3 mai)", days: 14, url: "https://travel.padi.com/dive-trip/bali/2-dives-at-usat-liberty-wreck-tulamben-12475" },
+      { label: "Wae Rebo 2 j / 1 nuit (13 et 14 mai)", days: 30, url: "https://www.expedia.com/zh/things-to-do/2d1n-exotic-waerebo-village-tour-from-labuan-bajo.a48060659.activity-details" },
+      { label: "Bateau Amed → Gili Trawangan (4 mai)", days: 14, note: "Un seul départ direct par jour.", url: "https://www.gilibookings.com/amed-fast-boat" },
       { label: "e-visa d’entrée et taxe de Bali", days: 14, url: "https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/conseils-par-pays-destination/indonesie/" }
     ]
   }
